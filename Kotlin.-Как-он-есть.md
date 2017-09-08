@@ -3,9 +3,9 @@ Kotlin. Как он есть
 
 После того как Google на конференции I/O 2017 объявил об официальной поддержке Kotlin, избегать изучение этого языка , на мой взгляд, стало нецелесообразным. Как минимум, стоило бы присмотреться какие новые возможности он дает.
 
-По своему опыту могу сказать, что для того чтобы начать писать код на Kotlin не нужно много времени. Достаточно изучить [basic syntax](https://kotlinlang.org/docs/reference/basic-syntax.html) и пройти курс коротких интерактивных упражнений [Kotlin Koans] (https://kotlinlang.org/docs/tutorials/koans.html). 
+По своему опыту могу сказать, что для того чтобы начать писать код на Kotlin не нужно много времени. Достаточно изучить [basic syntax](https://kotlinlang.org/docs/reference/basic-syntax.html) и пройти курс коротких интерактивных упражнений [Kotlin Koans](https://kotlinlang.org/docs/tutorials/koans.html). 
 
-Если же у вас есть опыт работ со Swift, освоить Kotlin будет легко – базовые концепции (например, принцип работы с nullable типами) и синтаксис этих языков [очень похожи] (http://nilhcem.com/swift-is-like-kotlin/). Переключаться между разработкой программ под iOS и Android стало намного проще, чем это было ранее с Objective-C и Java. 
+Если же у вас есть опыт работ со Swift, освоить Kotlin будет легко – базовые концепции (например, принцип работы с nullable типами) и синтаксис этих языков [очень похожи](http://nilhcem.com/swift-is-like-kotlin/). Переключаться между разработкой программ под iOS и Android стало намного проще, чем это было ранее с Objective-C и Java. 
 
 Ключевые отличия Kotlin и Java
 ----
@@ -37,7 +37,7 @@ objects[0] = "hello";
 
 **Отсутствие простых типов**
 
-В Java до появления дженериков (generics) широко использовались так называемые простые типы (raw types). Приведем проблемный пример:
+В Java до появления дженериков (generics) широко использовались так называе](мые простые типы (raw types). Приведем проблемный пример:
 
 ```
 List rawList = new ArrayList();
@@ -50,7 +50,7 @@ System.out.println(strings.get(0));
 
 **Переработана система дженериков (generics)**
 
-Создатели Kotlin постарались решить некоторые проблемы с дженериками, которые присутствовали в Java. Подробности можно узнать [здесь] (https://kotlinlang.org/docs/reference/generics.html). Однако, к сожалению, система дженериков в Kotlin все еще работает на стадии компиляции, аналогично Java, а не в рантайм.
+Создатели Kotlin постарались решить некоторые проблемы с дженериками, которые присутствовали в Java. Подробности можно узнать [здесь](https://kotlinlang.org/docs/reference/generics.html). Однако, к сожалению, система дженериков в Kotlin все еще работает на стадии компиляции, аналогично Java, а не в рантайм.
 
 
 Что есть в Kotlin, чего нет в Java
@@ -58,7 +58,7 @@ System.out.println(strings.get(0));
 
 **Функции высшего порядка, лямбда выражения и встраиваемые функции**
 
-Как уже было сказано, в Kotlin у функций появилась возможность принимать в качестве аргументов другие функции. Такая функция называется [функцией высшего порядка (Higher-Order Functions)] (https://kotlinlang.org/docs/reference/lambdas.html#higher-order-functions). Помимо этого в Kotlin реализована удобная система [лямбда выражений (Lambda expressions)] (https://kotlinlang.org/docs/reference/lambdas.html#lambda-expressions-and-anonymous-functions). 
+Как уже было сказано, в Kotlin у функций появилась возможность принимать в качестве аргументов другие функции. Такая функция называется [функцией высшего порядка (Higher-Order Functions)](https://kotlinlang.org/docs/reference/lambdas.html#higher-order-functions). Помимо этого в Kotlin реализована удобная система [лямбда выражений (Lambda expressions)](https://kotlinlang.org/docs/reference/lambdas.html#lambda-expressions-and-anonymous-functions). 
 
 Согласно принятым в Kotlin соглашениям:
 
@@ -78,7 +78,7 @@ System.out.println(strings.get(0));
 
 **Расширения**
 
-В Kotlin существуют так называемые [расширения (Extensions)] (https://kotlinlang.org/docs/reference/extensions.html), которые позволяют добавлять новые функции и свойства в старые классы, не изменяя их искодный код. 
+В Kotlin существуют так называемые [расширения (Extensions)](https://kotlinlang.org/docs/reference/extensions.html), которые позволяют добавлять новые функции и свойства в старые классы, не изменяя их искодный код. 
 
 ```
 fun String.lastChar() = get(length - 1)
@@ -88,7 +88,7 @@ fun String.lastChar() = get(length - 1)
 
 **Умное приведения типов**
 
-Компилятор Kotlin отслеживает логику кода и по возможности автоматически выполняет [автоматическое приведение типов (Smart Casts)] (https://kotlinlang.org/docs/reference/typecasts.html#smart-casts):
+Компилятор Kotlin отслеживает логику кода и по возможности автоматически выполняет [автоматическое приведение типов (Smart Casts)](https://kotlinlang.org/docs/reference/typecasts.html#smart-casts):
 
 ```
 if (obj is String) {
@@ -98,7 +98,7 @@ if (obj is String) {
 
 **Безопасность при работе с null**
 
-Как было сказано выше, в Kotlin реализована [система безопасной работы с null (null safety)] (https://kotlinlang.org/docs/reference/null-safety.html), чтоб можно было как можно проще избежать появления NullPointerException. Эта проблема решена посредством разделения на типы, допускающие и не допускающие значение null (Nullable types and Non-Null Types). По умолчанию типы не допускают ```null```, но их можно преобразовать в допускающие, если добавить ```?```
+Как было сказано выше, в Kotlin реализована [система безопасной работы с null (null safety)](https://kotlinlang.org/docs/reference/null-safety.html), чтоб можно было как можно проще избежать появления NullPointerException. Эта проблема решена посредством разделения на типы, допускающие и не допускающие значение null (Nullable types and Non-Null Types). По умолчанию типы не допускают ```null```, но их можно преобразовать в допускающие, если добавить ```?```
 
 Non-Null тип:
 
