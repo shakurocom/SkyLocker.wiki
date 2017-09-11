@@ -66,7 +66,7 @@ System.out.println(strings.get(0));
 
 * Если вы решили не объявлять аргумент одноаргументной лямбды, то он будет неявно объявлен под именем it. Предыдущий пример можно переписать так: ```customers.filter { it.city == search }```
 
-Лямбда выражения позволяют писать лаконичный и функциональный код:
+Лямбда выражения позволяют писать функциональный код в безопасном, кратком и выразительном виде:
 
 ```
 	// Return the most expensive product among all delivered products
@@ -84,6 +84,21 @@ System.out.println(strings.get(0));
 fun String.lastChar() = get(length - 1)
 ...
 "abc".lastChar()
+```
+
+Так же, в Kotlin можно вызвать лямбда выражение для заданного объекта ([Function Literals with Receiver](https://kotlinlang.org/docs/reference/lambdas.html#function-literals-with-receiver)). Внутри такого выражения непосредственно доступны поля и функциям объекта без каких-либо квалификаторов. Это позволяет создавать так называемые [Type-safe Groovy-style builders](https://kotlinlang.org/docs/reference/type-safe-builders.html):
+
+```
+html {
+    body {
+        div {
+            a("http://kotlinlang.org") {
+                target = ATarget.blank
+                +"Main site"
+            }
+        }
+    }
+}
 ```
 
 **Умное приведения типов**
@@ -139,11 +154,11 @@ Nullable тип:
 	val l = b!!.length
 	```
 
->Фактически появление NullPointerException возможно только в определенных случаях: 
+>Фактически появление NullPointerException возможно только в таких случаях: 
 >
->* ошибка вызывается явным способом: `throw NullPointerException()` или оператором `!!`.
->* NPE возникает в Java коде.
->* ошибочный порядок инициализации. Например, используется недоинициализированный ```this```:
+>* ошибка вызывается явным способом: `throw NullPointerException()` или используется оператор `!!`.
+>* NPE возникает на стороне Java кода.
+>* несогласованность данных при инициализации. Например, где-либо используется недоинициализированный ```this```:
 >
 >```
 >	class Foo {
@@ -157,3 +172,92 @@ Nullable тип:
 >	    fun bar() = println(c.length) // NPE here
 >	}
 >```
+
+
+**Значения по умолчанию для функций**
+
+Частой практикой в Java является перегрузка методов и конструкторов для реализации аргументов со значением по умолчанию. Для этой цели в Kotlin есть аргументы со [значением по умолчанию](http://kotlinlang.org/docs/reference/functions.html#default-arguments):
+
+```
+fun read(b: Array<Byte>, off: Int = 0, len: Int = b.size) {
+...
+}
+```
+
+По факту, аргументы со значением по умолчанию позволяют убрать практически все случаи перегрузки методов и конструкторов, позволяя избавиться от такого бойлерплейт кода.
+
+**Строковые шаблоны**
+
+Строки в Koltin могут содержать [шаблонные выражения (String Templates)](https://kotlinlang.org/docs/reference/basic-types.html#string-templates), т.е. код, результат которого будет высчитан и включен в строку:
+
+```
+val s = "abc"
+val str = "$s.length is ${s.length}" // evaluates to "abc.length is 3"
+```
+
+**Расширенная система свойств и полей классов**
+
+Классы в Kotlin могут иметь [поля и свойства](https://kotlinlang.org/docs/reference/properties.html#properties-and-fields) с расширенными возможностями:
+
+Кастомизируемые геттеры и сеттеры:
+
+```
+var stringRepresentation: String
+	get() = this.toString()
+	set(value) {
+		setDataFromString(value) // parses the string and assigns values to other properties
+	}		
+```
+	
+Частой задачей является реализация свойства (property), которое вычисляется один раз при первом обращении - так называемое lazy property. В Kotlin такое поле создается очень просто:
+
+```
+val lazyValue: String by lazy {
+    println("computed!")
+    "Hello"
+}
+```	  
+
+Реализовано это с помощью системы [делегируемых свойств](https://kotlinlang.org/docs/reference/delegated-properties.html). 
+	
+```
+class Example {
+	var p: String by Delegate()
+}
+```
+	
+Выражение после by — делегат: обращения (get(), set()) к свойству будут обрабатываться этим выражением. Делегат не обязан реализовывать какой-то интерфейс, достаточно, чтобы у него были методы get() и set() с определённой сигнатурой.
+
+Стандартная библиотека Kotlin предоставляет несколько полезных видов делегатов: Ленивые свойства (lazy properties), Observable свойства, свойства хранимые в ассоциативном списке (Map). 
+
+**Выведение типов**
+
+Kotlin умеет самостоятельно выводить тип выражения:
+
+```
+// Kotlin знает что результат выражения здесь List<Char>
+val result = sequenceOf(10).map { it.toString() }.flatMap { it.toCharArray().asSequence() }.toList()
+```
+
+**Синглтоны на уровне языка**
+
+Singletone - часто используемый паттерн програмиирования. В Koltin объявить его очень просто с помощью ключевого слова object:
+
+```
+object DataProviderManager {
+    fun registerDataProvider(provider: DataProvider) {
+        // ...
+    }
+
+    val allDataProviders: Collection<DataProvider>
+        get() = // ...
+}
+```
+
+**Сопрограммы (coroutines)**
+
+Использование [coroutines](https://kotlinlang.org/docs/reference/coroutines.html) позволяет писать асинхронный код последовательно, подобно синхронному коду. Писать и читать такой код гораздо проще. Похожее реализовано в C# с помощью механизма async / await.
+
+-
+
+Все вышеперечисленое далеко не полный список того, что есть в Kotlin, чего нет в Java.
