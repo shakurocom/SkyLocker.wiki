@@ -323,7 +323,7 @@ Retrofit очень популярная Android  библиотека для о
 Observable<Photo> getUserPhoto(@Path("id") int id);
 
 @GET("/photo/{id}/metadata")
-Observable<Photo> getPhotoMetadata(@Path("id") int id);
+Observable<Metadata> getPhotoMetadata(@Path("id") int id);
 ```
 
 Два этих запроса легко скомбинировать вместе.
