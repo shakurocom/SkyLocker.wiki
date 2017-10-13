@@ -405,16 +405,15 @@ fun reactiveExample() {
     var counterF2 = 0
 
     val firstTask = Single.fromCallable { f1(counterF1++) }
-            .subscribeOn(Schedulers.io())
             .timeout(timeout, TimeUnit.MILLISECONDS)
             .retry { retryNumber, error -> retryNumber < retryCount }
 
     val secondTask = Single.fromCallable { f2(counterF2++) }
-            .subscribeOn(Schedulers.io())
             .timeout(timeout, TimeUnit.MILLISECONDS)
             .retry { retryNumber, error -> retryNumber < retryCount }
 
     Single.zip(firstTask, secondTask, BiFunction<Int, Int, Int> { a, b -> a + b })
+            .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread()) 
             .subscribe({ println(it) }, { it.printStackTrace() })
 }
